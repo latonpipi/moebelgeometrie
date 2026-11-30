@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Möbelgeometrie – Möbelmontage, Küchenmontage und Renovierungsarbeiten in Erfurt und Thüringen.">
+  <meta name="theme-color" content="#f5f6f7">
+  <title>Möbelgeometrie | Wir erschaffen Ihre Träume.</title>
+  <style>
+    :root {
+      --navy: #17384b;
+      --orange: #f5a000;
+      --ink: #202a32;
+      --muted: #5d6870;
+      --paper: #f5f6f7;
+      --white: #ffffff;
+      --line: #e1e5e8;
+      --radius: 18px;
+      --shadow: 0 12px 35px rgba(23,56,75,.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { padding: 22px 0; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { color:var(--navy); font-weight:800; font-size:clamp(22px,4vw,30px); letter-spacing:-.8px; text-decoration:none; }
+    .nav a.cta-small { background:var(--orange); color:var(--navy); padding:11px 18px; border-radius:10px; font-weight:700; text-decoration:none; }
+    .hero { padding: clamp(36px,7vw,85px) 0 55px; }
+    .accent { width:120px; height:8px; background:var(--orange); margin-bottom:38px; }
+    h1 { color:var(--navy); font-size:clamp(42px,7vw,76px); line-height:1.04; letter-spacing:-2px; max-width:850px; margin:0 0 26px; }
+    .intro { font-size:clamp(19px,2.4vw,27px); max-width:780px; margin:0 0 30px; }
+    .sub { color:var(--muted); font-size:17px; }
+    .actions { display:flex; flex-wrap:wrap; gap:14px; margin:30px 0 38px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:58px; padding:15px 25px; border-radius:12px; background:var(--orange); color:var(--navy); font-weight:800; font-size:18px; text-decoration:none; border:2px solid var(--orange); transition:.2s; }
+    .btn:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+    .btn.secondary { background:transparent; border-color:var(--navy); color:var(--navy); }
+    .hero-panel { background:#e9edf0; border:1px solid var(--line); border-radius:var(--radius); min-height:220px; display:flex; align-items:center; justify-content:center; text-align:center; padding:35px; color:var(--navy); }
+    .hero-panel strong { display:block; font-size:clamp(24px,4vw,38px); line-height:1.2; }
+    .hero-panel span { display:block; margin-top:10px; color:var(--muted); }
+    section { padding:58px 0; }
+    .section-kicker { color:#b87500; text-transform:uppercase; letter-spacing:2px; font-size:13px; font-weight:800; }
+    h2 { color:var(--navy); font-size:clamp(30px,4.5vw,46px); line-height:1.12; margin:8px 0 28px; letter-spacing:-1px; }
+    .services { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+    .service { background:var(--white); padding:22px; border:1px solid var(--line); border-radius:15px; }
+    .service h3 { margin:0 0 7px; color:var(--navy); font-size:20px; }
+    .service p { color:var(--muted); margin:0 0 13px; }
+    .price { color:var(--navy); font-size:21px; font-weight:800; }
+    .price.free { color:#28734c; }
+    .portfolio-note { background:#fff; border:1px dashed #b9c4cb; border-radius:var(--radius); padding:28px; color:var(--muted); }
+    .portfolio-note strong { color:var(--navy); display:block; font-size:20px; margin-bottom:6px; }
+    .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+    .step { background:#fff; border-radius:15px; padding:22px; border:1px solid var(--line); }
+    .step b { color:var(--orange); font-size:25px; }
+    .step h3 { color:var(--navy); margin:6px 0; }
+    .contact { background:var(--navy); color:#fff; padding:58px 0; margin-top:25px; }
+    .contact h2 { color:#fff; }
+    .contact p { color:#dbe3e8; }
+    .contact .btn.secondary { color:#fff; border-color:#fff; }
+    footer { padding:22px 0; color:var(--muted); font-size:14px; }
+    @media (max-width:700px) {
+      .wrap { width:min(100% - 30px, 1120px); }
+      .services, .steps { grid-template-columns:1fr; }
+      .nav .cta-small { display:none; }
+      .hero { padding-top:38px; }
+      .accent { margin-bottom:27px; }
+      h1 { letter-spacing:-1.3px; }
+      .btn { width:100%; }
+      section { padding:42px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">Möbelgeometrie</a>
+      <a class="cta-small" href="#kontakt">Kontakt aufnehmen</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="accent"></div>
+      <h1>Wir erschaffen Ihre Träume.</h1>
+      <p class="intro">Montage, Möbel und Renovierung. Professionelle Ausführung in Erfurt, Thüringen und nach Vereinbarung.</p>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/4917641956628" target="_blank" rel="noopener">Per WhatsApp anfragen</a>
+        <a class="btn" href="tel:+4917641956628">Jetzt anrufen</a>
+      </div>
+      <div class="hero-panel">
+        <div>
+          <strong>Möbelgeometrie</strong>
+          <span>Montage · Küchen · Renovierung</span>
+          <span>Hier kann später dein Titelbild eingefügt werden.</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="leistungen">
+      <div class="wrap">
+        <div class="section-kicker">Was wir anbieten</div>
+        <h2>Leistungen &amp; Preise</h2>
+        <div class="services">
+          <article class="service">
+            <h3>Aufmaß vor Ort &amp; Küchenplanung</h3>
+            <p>Kostenloser Termin inklusive Designprojekt.</p>
+            <div class="price free">Kostenlos</div>
+          </article>
+          <article class="service">
+            <h3>Möbelmontage</h3>
+            <p>Aufbau und fachgerechte Ausrichtung.</p>
+            <div class="price">79,00 € / Std.</div>
+          </article>
+          <article class="service">
+            <h3>Möbeldemontage</h3>
+            <p>Abbau und Vorbereitung zum Transport.</p>
+            <div class="price">ab 15,00 € / Std.*</div>
+          </article>
+          <article class="service">
+            <h3>Küchenmontage – IKEA METOD</h3>
+            <p>Für IKEA-Küchen der Serie METOD, inkl. Standardanschlüsse.</p>
+            <div class="price">200,00 € / lfm</div>
+          </article>
+          <article class="service">
+            <h3>Renovierungsarbeiten</h3>
+            <p>Preis nach Besichtigung und Umfang.</p>
+            <div class="price">Individuelles Angebot</div>
+          </article>
+          <article class="service">
+            <h3>Anpassungsarbeiten</h3>
+            <p>Zuschnitt, Passleisten und Nacharbeiten.</p>
+            <div class="price">79,00 € / Std.</div>
+          </article>
+          <article class="service">
+            <h3>Möbel nach Maß</h3>
+            <p>Planung nach Aufmaß und Kundenwunsch.</p>
+            <div class="price">Individuelles Angebot</div>
+          </article>
+          <article class="service">
+            <h3>Anfahrtspauschale</h3>
+            <p>Für Montage- und Arbeitseinsätze.</p>
+            <div class="price">ab 50,00 €</div>
+          </article>
+        </div>
+        <p class="sub">*Bitte Details und mögliche Zusatzkosten vor Auftragsbeginn abstimmen.</p>
+      </div>
+    </section>
+
+    <section id="referenzen">
+      <div class="wrap">
+        <div class="section-kicker">Einblicke in unsere Arbeit</div>
+        <h2>Unsere Arbeiten</h2>
+        <div class="portfolio-note">
+          <strong>Deine Projekte kommen hierher.</strong>
+          Die Beispielbereiche sind vorbereitet. Ersetze später die Platzhalter durch deine eigenen Fotos im Ordner „images“.
+        </div>
+      </div>
+    </section>
+
+    <section id="ablauf">
+      <div class="wrap">
+        <div class="section-kicker">Einfach &amp; unkompliziert</div>
+        <h2>So funktioniert's</h2>
+        <div class="steps">
+          <div class="step"><b>01</b><h3>Anfrage</h3><p>Schreib uns per WhatsApp oder ruf uns an.</p></div>
+          <div class="step"><b>02</b><h3>Besichtigung &amp; Planung</h3><p>Wir besprechen dein Vorhaben und den passenden Umfang.</p></div>
+          <div class="step"><b>03</b><h3>Umsetzung</h3><p>Wir vereinbaren einen Termin und führen die Arbeiten fachgerecht aus.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="contact" id="kontakt">
+      <div class="wrap">
+        <div class="section-kicker">Wir freuen uns auf deine Anfrage</div>
+        <h2>Kontaktieren Sie uns.</h2>
+        <p>Sie haben Fragen oder möchten ein Angebot? Melden Sie sich gerne.</p>
+        <p><strong>Telefon: +49 176 41956628</strong></p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/4917641956628" target="_blank" rel="noopener">Per WhatsApp anfragen</a>
+          <a class="btn secondary" href="tel:+4917641956628">Jetzt anrufen</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Möbelgeometrie. Alle Rechte vorbehalten.</div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
