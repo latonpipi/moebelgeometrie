@@ -1,0 +1,9 @@
+MOEBELGEOMETRIE – WEBSITE
+
+1. Die Website-Datei heißt index.html.
+2. Öffne index.html auf deinem Computer, um eine lokale Vorschau zu sehen.
+3. Der Ordner images ist für deine späteren Arbeitsfotos gedacht.
+4. WhatsApp und Telefon sind bereits mit +49 176 41956628 verknüpft.
+5. Preise: Möbelmontage und Anpassungsarbeiten jeweils 79,00 € / Std.
+6. Vor Veröffentlichung bitte Impressum und Datenschutzerklärung ergänzen.
+7. Lade den Inhalt dieses Ordners zu GitHub hoch und verbinde das Repository mit Netlify.
