@@ -51,8 +51,11 @@
     .service p { color:var(--muted); margin:0 0 13px; }
     .price { color:var(--navy); font-size:21px; font-weight:800; }
     .price.free { color:#28734c; }
-    .portfolio-note { background:#fff; border:1px dashed #b9c4cb; border-radius:var(--radius); padding:28px; color:var(--muted); }
-    .portfolio-note strong { color:var(--navy); display:block; font-size:20px; margin-bottom:6px; }
+    .portfolio-intro { color:var(--muted); font-size:17px; max-width:680px; margin:-14px 0 28px; }
+    .portfolio-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:0; padding:0; list-style:none; }
+    .portfolio-card { margin:0; overflow:hidden; background:var(--white); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
+    .portfolio-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#e9edf0; }
+    .portfolio-card figcaption { display:flex; align-items:center; min-height:54px; padding:13px 16px; color:var(--navy); font-size:15px; font-weight:700; }
     .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
     .step { background:#fff; border-radius:15px; padding:22px; border:1px solid var(--line); }
     .step b { color:var(--orange); font-size:25px; }
@@ -62,6 +65,9 @@
     .contact p { color:#dbe3e8; }
     .contact .btn.secondary { color:#fff; border-color:#fff; }
     footer { padding:22px 0; color:var(--muted); font-size:14px; }
+    @media (max-width:900px) {
+      .portfolio-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
     @media (max-width:700px) {
       .wrap { width:min(100% - 30px, 1120px); }
       .services, .steps { grid-template-columns:1fr; }
@@ -154,10 +160,93 @@
       <div class="wrap">
         <div class="section-kicker">Einblicke in unsere Arbeit</div>
         <h2>Unsere Arbeiten</h2>
-        <div class="portfolio-note">
-          <strong>Deine Projekte kommen hierher.</strong>
-          Die Beispielbereiche sind vorbereitet. Ersetze später die Platzhalter durch deine eigenen Fotos im Ordner „images“.
-        </div>
+        <p class="portfolio-intro">Einblicke in ausgewählte Küchen, Möbel und Innenausbauten.</p>
+        <ul class="portfolio-grid" role="list">
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/kueche-01.jpg" alt="Helle Küche mit Kochinsel und Einbaugeräten" width="960" height="1280" loading="lazy" decoding="async">
+              <figcaption>Küche</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/einbaukueche-01.jpg" alt="Einbauküche mit Kühlschrank und passgenauen Schränken" width="590" height="1280" loading="lazy" decoding="async">
+              <figcaption>Einbauküche</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/treppenbereich-01.jpg" alt="Heller Wohnbereich mit Treppe und eingebauten Sitzflächen" width="1280" height="720" loading="lazy" decoding="async">
+              <figcaption>Wohnbereich</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/einbauschrank-01.jpg" alt="Einbauschrank mit Regalböden und Schubladen" width="638" height="960" loading="lazy" decoding="async">
+              <figcaption>Einbauschrank</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/kueche-02.jpg" alt="Moderne Küche mit dunklen Einbaugeräten" width="1280" height="853" loading="lazy" decoding="async">
+              <figcaption>Küche</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/badmoebel-01.jpg" alt="Waschtisch mit großem Spiegel und Stauraum" width="720" height="1280" loading="lazy" decoding="async">
+              <figcaption>Badmöbel</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/wohnmoebel-01.jpg" alt="Wohnbereich mit eingebauten Schränken und Ablageflächen" width="1280" height="720" loading="lazy" decoding="async">
+              <figcaption>Wohnmöbel</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/kueche-03.jpg" alt="Küche mit dunklen Fronten und Holzarbeitsplatte" width="1280" height="960" loading="lazy" decoding="async">
+              <figcaption>Küche</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/kueche-04.jpg" alt="Großzügige helle Küche mit Kochinsel" width="1280" height="960" loading="lazy" decoding="async">
+              <figcaption>Küche mit Kochinsel</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/kueche-05.jpg" alt="Moderne Küche mit dunkler Kochinsel" width="1280" height="576" loading="lazy" decoding="async">
+              <figcaption>Küche</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/treppenbereich-02.jpg" alt="Treppenbereich mit eingebauter Sitzbank und Stauraum" width="1280" height="720" loading="lazy" decoding="async">
+              <figcaption>Treppenbereich</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/kueche-06.jpg" alt="Küche mit rosafarbenen Fronten und Einbaugeräten" width="1280" height="945" loading="lazy" decoding="async">
+              <figcaption>Küche</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/regalwand-01.jpg" alt="Wandregal mit offenen Fächern und Unterschränken" width="960" height="720" loading="lazy" decoding="async">
+              <figcaption>Regalwand</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <img src="images/portfolio/kueche-07.jpg" alt="Küche mit grünen Fronten und Holzarbeitsplatte" width="1280" height="960" loading="lazy" decoding="async">
+              <figcaption>Küche</figcaption>
+            </figure>
+          </li>
+        </ul>
       </div>
     </section>
 
