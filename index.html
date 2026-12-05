@@ -23,19 +23,24 @@
     body {
       margin: 0; background: var(--paper); color: var(--ink);
       font-family: Arial, Helvetica, sans-serif; line-height: 1.6;
+      text-align: center;
     }
     a { color: inherit; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
     header { padding: 22px 0; }
-    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { color:var(--navy); font-weight:800; font-size:clamp(22px,4vw,30px); letter-spacing:-.8px; text-decoration:none; }
+    .nav { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; }
+    .brand { margin-inline:auto; text-align:center; color:var(--navy); font-weight:800; font-size:clamp(22px,4vw,30px); letter-spacing:-.8px; text-decoration:none; }
+    .nav a.cta-small { position:static; }
+    .pdf-cover-shell { display:flex; justify-content:center; width:100%; padding:0 15px 18px; }
+    .pdf-cover { width:min(720px, 100%); margin:0; padding:0; background:var(--paper); }
+    .pdf-cover img { display:block; width:100%; height:auto; margin-inline:auto; border-radius:var(--radius); background:#fff; }
     .nav a.cta-small { background:var(--orange); color:var(--navy); padding:11px 18px; border-radius:10px; font-weight:700; text-decoration:none; }
     .hero { padding: clamp(36px,7vw,85px) 0 55px; }
     .accent { width:120px; height:8px; background:var(--orange); margin-bottom:38px; }
-    h1 { color:var(--navy); font-size:clamp(42px,7vw,76px); line-height:1.04; letter-spacing:-2px; max-width:850px; margin:0 0 26px; }
-    .intro { font-size:clamp(19px,2.4vw,27px); max-width:780px; margin:0 0 30px; }
-    .sub { color:var(--muted); font-size:17px; }
-    .actions { display:flex; flex-wrap:wrap; gap:14px; margin:30px 0 38px; }
+    h1 { color:var(--navy); font-size:clamp(42px,7vw,76px); line-height:1.04; letter-spacing:-2px; max-width:850px; margin:0 auto 26px; }
+    .intro { font-size:clamp(19px,2.4vw,27px); max-width:780px; margin:0 auto 30px; }
+    .sub { color:var(--muted); font-size:17px; margin-inline:auto; }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin:30px 0 38px; }
     .btn { display:inline-flex; align-items:center; justify-content:center; min-height:58px; padding:15px 25px; border-radius:12px; background:var(--orange); color:var(--navy); font-weight:800; font-size:18px; text-decoration:none; border:2px solid var(--orange); transition:.2s; }
     .btn:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
     .btn.secondary { background:transparent; border-color:var(--navy); color:var(--navy); }
@@ -44,17 +49,33 @@
     .hero-panel span { display:block; margin-top:10px; color:var(--muted); }
     section { padding:58px 0; }
     .section-kicker { color:#b87500; text-transform:uppercase; letter-spacing:2px; font-size:13px; font-weight:800; }
-    h2 { color:var(--navy); font-size:clamp(30px,4.5vw,46px); line-height:1.12; margin:8px 0 28px; letter-spacing:-1px; }
+    h2 { color:var(--navy); font-size:clamp(30px,4.5vw,46px); line-height:1.12; margin:8px auto 28px; letter-spacing:-1px; }
     .services { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
     .service { background:var(--white); padding:22px; border:1px solid var(--line); border-radius:15px; }
     .service h3 { margin:0 0 7px; color:var(--navy); font-size:20px; }
     .service p { color:var(--muted); margin:0 0 13px; }
     .price { color:var(--navy); font-size:21px; font-weight:800; }
     .price.free { color:#28734c; }
-    .portfolio-note { background:#fff; border:1px dashed #b9c4cb; border-radius:var(--radius); padding:28px; color:var(--muted); }
-    .portfolio-note strong { color:var(--navy); display:block; font-size:20px; margin-bottom:6px; }
+    .portfolio-intro { color:var(--muted); font-size:17px; max-width:680px; margin:-14px auto 28px; }
+    .portfolio-grid { columns:3; column-gap:18px; margin:0; padding:0; list-style:none; }
+    .portfolio-grid > li { display:inline-block; width:100%; margin:0 0 18px; break-inside:avoid; vertical-align:top; }
+    .portfolio-card { margin:0; overflow:hidden; background:var(--white); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
+    .portfolio-card img { display:block; width:100%; height:auto; background:#e9edf0; }
+    .portfolio-card figcaption { display:flex; align-items:center; justify-content:center; text-align:center; min-height:54px; padding:13px 16px; color:var(--navy); font-size:15px; font-weight:700; }
+    .portfolio-open { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+    .portfolio-open:focus-visible { outline:3px solid var(--orange); outline-offset:-3px; }
+    .portfolio-lightbox { width:min(94vw,1120px); max-height:92vh; padding:0; border:0; border-radius:16px; overflow:hidden; background:#111820; color:#fff; box-shadow:0 20px 70px rgba(0,0,0,.35); }
+    .portfolio-lightbox::backdrop { background:rgba(10,18,24,.88); }
+    .lightbox-stage { position:relative; display:grid; place-items:center; min-height:min(78vh,720px); background:#111820; }
+    .lightbox-stage img { display:block; max-width:100%; max-height:78vh; width:auto; height:auto; object-fit:contain; }
+    .lightbox-caption { position:absolute; left:18px; bottom:12px; max-width:calc(100% - 150px); padding:7px 10px; border-radius:8px; background:rgba(17,24,32,.82); font-size:14px; }
+    .lightbox-close, .lightbox-prev, .lightbox-next { position:absolute; z-index:2; display:grid; place-items:center; width:48px; height:48px; border:1px solid rgba(255,255,255,.25); border-radius:50%; background:rgba(17,24,32,.82); color:#fff; font-size:28px; line-height:1; cursor:pointer; }
+    .lightbox-close { top:14px; right:14px; }
+    .lightbox-prev { left:14px; top:50%; transform:translateY(-50%); }
+    .lightbox-next { right:14px; top:50%; transform:translateY(-50%); }
+    .lightbox-close:focus-visible, .lightbox-prev:focus-visible, .lightbox-next:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
     .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
-    .step { background:#fff; border-radius:15px; padding:22px; border:1px solid var(--line); }
+    .step { background:#fff; border-radius:15px; padding:22px; border:1px solid var(--line); text-align:left; }
     .step b { color:var(--orange); font-size:25px; }
     .step h3 { color:var(--navy); margin:6px 0; }
     .contact { background:var(--navy); color:#fff; padding:58px 0; margin-top:25px; }
@@ -62,13 +83,21 @@
     .contact p { color:#dbe3e8; }
     .contact .btn.secondary { color:#fff; border-color:#fff; }
     footer { padding:22px 0; color:var(--muted); font-size:14px; }
+    @media (max-width:900px) {
+      .portfolio-grid { columns:2; }
+    }
     @media (max-width:700px) {
       .wrap { width:min(100% - 30px, 1120px); }
       .services, .steps { grid-template-columns:1fr; }
+      .portfolio-grid { columns:1; }
       .nav .cta-small { display:none; }
+      .brand { font-size:22px; }
       .hero { padding-top:38px; }
       .accent { margin-bottom:27px; }
       h1 { letter-spacing:-1.3px; }
+      .lightbox-stage { min-height:70vh; }
+      .lightbox-prev, .lightbox-next { width:42px; height:42px; }
+      .lightbox-caption { left:10px; bottom:10px; max-width:calc(100% - 20px); }
       .btn { width:100%; }
       section { padding:42px 0; }
     }
@@ -77,12 +106,19 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#">Möbelgeometrie</a>
+      <a class="brand" href="#" aria-label="Möbelgeometrie – Startseite">
+        Möbelgeometrie
+      </a>
       <a class="cta-small" href="#kontakt">Kontakt aufnehmen</a>
     </div>
   </header>
 
   <main>
+    <div class="pdf-cover-shell">
+      <figure class="pdf-cover">
+        <img src="images/visitenkarte-vorlage-seite-1.png" alt="Visitenkarten-Gestaltung von Möbelgeometrie mit Möbelillustration" width="875" height="510" decoding="async">
+      </figure>
+    </div>
     <div class="wrap hero">
       <div class="accent"></div>
       <h1>Wir erschaffen Ihre Träume.</h1>
@@ -99,6 +135,88 @@
         </div>
       </div>
     </div>
+
+    <section id="referenzen">
+      <div class="wrap">
+        <div class="section-kicker">Einblicke in unsere Arbeit</div>
+        <h2>Unsere Arbeiten</h2>
+        <p class="portfolio-intro">Einblicke in ausgewählte Küchen, Möbel und Innenausbauten.</p>
+        <ul class="portfolio-grid" role="list">
+          <li>
+            <figure class="portfolio-card">
+              <button class="portfolio-open" type="button" data-caption="Küche 1" aria-label="Foto „Küche 1: Helle Küche mit Kochinsel und Einbaugeräten“ vergrößern">
+                <img src="images/portfolio/kueche-01.jpg" alt="Helle Küche mit Kochinsel und Einbaugeräten" width="960" height="1280" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Küche 1</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <button class="portfolio-open" type="button" data-caption="Treppenbereich 1" aria-label="Foto „Treppenbereich 1: Heller Treppenbereich mit eingebauten Sitzflächen und Stauraum“ vergrößern">
+                <img src="images/portfolio/treppenbereich-01.jpg" alt="Heller Treppenbereich mit eingebauten Sitzflächen und Stauraum" width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Treppenbereich 1</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <button class="portfolio-open" type="button" data-caption="Küche 2" aria-label="Foto „Küche 2: Moderne Küche mit dunklen Einbaugeräten“ vergrößern">
+                <img src="images/portfolio/kueche-02.jpg" alt="Moderne Küche mit dunklen Einbaugeräten" width="1280" height="853" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Küche 2</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <button class="portfolio-open" type="button" data-caption="Badmöbel 1" aria-label="Foto „Badmöbel 1: Waschtisch mit großem Spiegel und Stauraum“ vergrößern">
+                <img src="images/portfolio/badmoebel-01.jpg" alt="Waschtisch mit großem Spiegel und Stauraum" width="859" height="1280" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Badmöbel 1</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <button class="portfolio-open" type="button" data-caption="Küche 3" aria-label="Foto „Küche 3: Küche mit dunklen Fronten und Holzarbeitsplatte“ vergrößern">
+                <img src="images/portfolio/kueche-03.jpg" alt="Küche mit dunklen Fronten und Holzarbeitsplatte" width="1280" height="960" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Küche 3</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <button class="portfolio-open" type="button" data-caption="Regalwand 1" aria-label="Foto „Regalwand 1: Wandregal mit Ablageflächen und Unterschrank“ vergrößern">
+                <img src="images/portfolio/regalwand-01.jpg" alt="Wandregal mit Ablageflächen und Unterschrank" width="960" height="720" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Regalwand 1</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <button class="portfolio-open" type="button" data-caption="Küche 4" aria-label="Foto „Küche 4: Großzügige helle Küche mit Kochinsel“ vergrößern">
+                <img src="images/portfolio/kueche-04.jpg" alt="Großzügige helle Küche mit Kochinsel" width="1280" height="960" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Küche 4</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <button class="portfolio-open" type="button" data-caption="Küche 5" aria-label="Foto „Küche 5: Moderne Küche mit dunkler Kochinsel“ vergrößern">
+                <img src="images/portfolio/kueche-05.jpg" alt="Moderne Küche mit dunkler Kochinsel" width="1280" height="576" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Küche 5</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="portfolio-card">
+              <button class="portfolio-open" type="button" data-caption="Küche 6" aria-label="Foto „Küche 6: Küche mit rosafarbenen Fronten und Einbaugeräten“ vergrößern">
+                <img src="images/portfolio/kueche-06.jpg" alt="Küche mit rosafarbenen Fronten und Einbaugeräten" width="1280" height="945" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Küche 6</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
 
     <section id="leistungen">
       <div class="wrap">
@@ -150,17 +268,6 @@
       </div>
     </section>
 
-    <section id="referenzen">
-      <div class="wrap">
-        <div class="section-kicker">Einblicke in unsere Arbeit</div>
-        <h2>Unsere Arbeiten</h2>
-        <div class="portfolio-note">
-          <strong>Deine Projekte kommen hierher.</strong>
-          Die Beispielbereiche sind vorbereitet. Ersetze später die Platzhalter durch deine eigenen Fotos im Ordner „images“.
-        </div>
-      </div>
-    </section>
-
     <section id="ablauf">
       <div class="wrap">
         <div class="section-kicker">Einfach &amp; unkompliziert</div>
@@ -185,11 +292,70 @@
         </div>
       </div>
     </div>
+
+    <dialog class="portfolio-lightbox" id="portfolio-lightbox" aria-labelledby="lightbox-caption">
+      <div class="lightbox-stage">
+        <button class="lightbox-close" type="button" aria-label="Lightbox schließen">×</button>
+        <button class="lightbox-prev" type="button" aria-label="Vorheriges Foto">‹</button>
+        <img id="lightbox-image" alt="">
+        <button class="lightbox-next" type="button" aria-label="Nächstes Foto">›</button>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </dialog>
   </main>
 
   <footer>
     <div class="wrap">© <span id="year"></span> Möbelgeometrie. Alle Rechte vorbehalten.</div>
   </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const lightbox = document.getElementById('portfolio-lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const portfolioButtons = Array.from(document.querySelectorAll('.portfolio-open'));
+    let currentPhoto = 0;
+    let lastFocusedElement = null;
+
+    function showPhoto(index) {
+      currentPhoto = (index + portfolioButtons.length) % portfolioButtons.length;
+      const image = portfolioButtons[currentPhoto].querySelector('img');
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      lightboxCaption.textContent = portfolioButtons[currentPhoto].dataset.caption;
+    }
+
+    function openPhoto(index) {
+      lastFocusedElement = document.activeElement;
+      showPhoto(index);
+      lightbox.showModal();
+    }
+
+    function closeLightbox() {
+      lightbox.close();
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    portfolioButtons.forEach((button, index) => {
+      button.addEventListener('click', () => openPhoto(index));
+    });
+
+    document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    document.querySelector('.lightbox-prev').addEventListener('click', () => showPhoto(currentPhoto - 1));
+    document.querySelector('.lightbox-next').addEventListener('click', () => showPhoto(currentPhoto + 1));
+    lightbox.addEventListener('close', () => {
+      if (lastFocusedElement) lastFocusedElement.focus();
+    });
+
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (!lightbox.open) return;
+      if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
+      if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
+    });
+  </script>
 </body>
 </html>
