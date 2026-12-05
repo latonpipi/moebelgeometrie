@@ -28,8 +28,9 @@
     .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
     header { padding: 22px 0; }
     .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { display:flex; align-items:center; gap:10px; color:var(--navy); font-weight:800; font-size:clamp(22px,4vw,30px); letter-spacing:-.8px; text-decoration:none; }
-    .brand-logo { display:block; width:74px; height:auto; }
+    .brand { color:var(--navy); font-weight:800; font-size:clamp(22px,4vw,30px); letter-spacing:-.8px; text-decoration:none; }
+    .pdf-cover { margin:0; padding:0 0 18px; background:var(--paper); }
+    .pdf-cover img { display:block; width:100%; height:auto; border-radius:var(--radius); background:#fff; }
     .nav a.cta-small { background:var(--orange); color:var(--navy); padding:11px 18px; border-radius:10px; font-weight:700; text-decoration:none; }
     .hero { padding: clamp(36px,7vw,85px) 0 55px; }
     .accent { width:120px; height:8px; background:var(--orange); margin-bottom:38px; }
@@ -87,8 +88,7 @@
       .services, .steps { grid-template-columns:1fr; }
       .portfolio-grid { columns:1; }
       .nav .cta-small { display:none; }
-      .brand { gap:7px; font-size:22px; }
-      .brand-logo { width:58px; }
+      .brand { font-size:22px; }
       .hero { padding-top:38px; }
       .accent { margin-bottom:27px; }
       h1 { letter-spacing:-1.3px; }
@@ -104,14 +104,16 @@
   <header>
     <div class="wrap nav">
       <a class="brand" href="#" aria-label="Möbelgeometrie – Startseite">
-        <img class="brand-logo" src="images/logo-icon-moebelgeometrie.png" alt="" width="166" height="47">
-        <span>Möbelgeometrie</span>
+        Möbelgeometrie
       </a>
       <a class="cta-small" href="#kontakt">Kontakt aufnehmen</a>
     </div>
   </header>
 
   <main>
+    <figure class="pdf-cover wrap">
+      <img src="images/visitenkarte-vorlage-seite-1.png" alt="Visitenkarten-Gestaltung von Möbelgeometrie mit Möbelillustration" width="964" height="624" decoding="async">
+    </figure>
     <div class="wrap hero">
       <div class="accent"></div>
       <h1>Wir erschaffen Ihre Träume.</h1>
